@@ -1,16 +1,12 @@
-import { BrowserRouter } from 'react-router-dom';
 import './App.css'
+import { Button } from './components/Button';
 
 function App() {
-  // const [count, setCount] = useState(0)
-
   return (
-    <BrowserRouter>
-      <div className="">
-       
-      </div>
-    </BrowserRouter>
-  )
+    <div className="div">
+      
+    </div>
+  );
 }
 
 export default App
