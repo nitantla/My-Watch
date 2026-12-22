@@ -1,11 +1,10 @@
-import type { Series, Episode } from "../types/watchlist";
+import type { Series } from "../types/watchlist";
 
 type ShowCardProps = {
     series: Series;
-    episode: Episode;
 };
 
-export function ShowCard({ series, }: ShowCardProps) {
+export function ShowCard({ series }: ShowCardProps) {
     return (
         <div className="flex gap-4 rounded-xl bg-background p-4 text-text">
             {series.poster ? (

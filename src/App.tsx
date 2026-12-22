@@ -1,14 +1,11 @@
 import './App.css'
-import { Button } from './components/Button';
-import { ShowCard } from './components/ShowCard';
-import { seedEpisodes, seedSeries } from './data/seed';
+import { seedSeries } from './data/seed';
+import { WatchListPage } from './pages/WatchlistPage';
 
 function App() {
   return (
-    <div className="div">
-      <ShowCard series={seedSeries[0]} episode={seedEpisodes[0]}/>
-      <Button>hiii
-      </Button>
+    <div className="min-h-screen bg-background p-4 text-text">
+      <WatchListPage seriesList={seedSeries}/>
     </div>
   );
 }
