@@ -1,13 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css'
 import { seedSeries, seedEpisodes } from './data/seed';
 import { WatchListPage } from './pages/WatchlistPage';
 import { ShowDetailPage } from './pages/ShowDetailPage';
+import { loadEpisodes } from './utils/storage';
 
 function App() {
   const [selectedSeriesId, setSelectedSeriesId] = useState<string | null>(null);
   const [seriesList, setSeriesList] = useState(seedSeries);
-  const [episodeList, setEpisodeList] = useState(seedEpisodes);
+  const [episodeList, setEpisodeList] = useState(loadEpisodes);
+
+  useEffect(() => {
+    localStorage.setItem("episodes", JSON.stringify(episodeList));
+  }, [episodeList]);
+
   const toggleWatched = (episodeId: string) => {
     setEpisodeList((prev) =>
       prev.map((ep) =>
