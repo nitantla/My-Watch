@@ -13,7 +13,10 @@ function App() {
       <h1 className='bg-background font-bold p-4 text-text text-left'>My Watchlist</h1>
       <div className="min-h-screen bg-background p-4 text-text">
         {selectedSeries ? (
-          <ShowDetailPage series={selectedSeries} onBack={() => setSelectedSeriesId(null)} />
+          <ShowDetailPage 
+            series={selectedSeries} 
+            episodes={seedEpisodes.filter((ep) => ep.seriesId === selectedSeries.id)}
+            onBack={() => setSelectedSeriesId(null)} />
         ) : (
           <WatchListPage 
             seriesList={seedSeries} 

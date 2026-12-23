@@ -1,12 +1,13 @@
 import { Button } from "../components/Button";
-import type { Series } from "../types/watchlist";
+import type { Series, Episode } from "../types/watchlist";
 
 type ShowDetailPageProps = {
     series: Series;
+    episodes: Episode[];
     onBack: () => void;
 }
 
-export function ShowDetailPage({ series, onBack }: ShowDetailPageProps) {
+export function ShowDetailPage({ series, episodes, onBack }: ShowDetailPageProps) {
     return (
         <div className="flex flex-col items-start gap-3">
             <Button onClick={onBack}>← Back</Button>
@@ -22,6 +23,24 @@ export function ShowDetailPage({ series, onBack }: ShowDetailPageProps) {
             <p className="text-muted">{series.year} • {series.genre}</p>
             <p>{series.description}</p>
             <p>{series.status}</p>
+            {series.type === "TV Series" && (
+                <div className="w-full">
+                    <h3 className="mb-2 font-bold">Episode</h3>
+                    {episodes.length === 0 && <p className="text-muted">No Episode yet.</p>}
+                    <ul className="flex flex-col gap-2">
+                        {episodes.map((ep) => (
+                            <li key={ep.id} className="flex item-center gap-4 rounded-lg bg-surface px-4 py-3">
+                                <span className="w-6 text-muted">{ep.episodeNumber}</span>
+                                <span className="flex-1">{ep.title}</span>
+                                {ep.platform && <span className="text-sm text-muted">{ep.platform}</span>}
+                                <span className={`text-sm ${ep.watched ? "text-green-400" : "text-muted" }`}>
+                                    {ep.watched ? "✓ Watched" : "○ Not Watched"}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
         </div>
     );
 }
