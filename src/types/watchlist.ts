@@ -10,6 +10,8 @@ export interface Series {
     year?: number;
     status: WatchStatus;
     description?: string;
+    duration?: number;
+    watchedMinutes?: number;
 }
 
 export interface Episode {
@@ -22,4 +24,5 @@ export interface Episode {
     link?: string;
     notes?: string;
     watched: boolean;
+    poster?: string;
 }
