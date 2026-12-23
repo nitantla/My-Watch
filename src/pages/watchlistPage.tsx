@@ -6,9 +6,10 @@ import { SearchBar } from "../components/SearchBar";
 type WatchListPageProps = {
     seriesList: Series[];
     episodeList: Episode[];
+    onSelectSeries: (id: string) => void;
 };
 
-export function WatchListPage({ seriesList, episodeList }: WatchListPageProps) {
+export function WatchListPage({ seriesList, episodeList, onSelectSeries }: WatchListPageProps) {
     const [search, setSearch] = useState("");
     const [typeFilter, setTypeFilter] = useState<MediaType | "All">("All");
     const [statusFilter, setStatusFilter] = useState<WatchStatus | "All">("All");
@@ -51,6 +52,7 @@ export function WatchListPage({ seriesList, episodeList }: WatchListPageProps) {
                 key={series.id} 
                 series={series} 
                 episodes={episodeList.filter((ep) => ep.seriesId === series.id)} 
+                onClick={() => onSelectSeries(series.id)}
                 />
             ))}
         </div>
