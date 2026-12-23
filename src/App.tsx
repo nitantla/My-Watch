@@ -4,8 +4,11 @@ import { WatchListPage } from './pages/WatchlistPage';
 
 function App() {
   return (
-    <div className="min-h-screen bg-background p-4 text-text">
-      <WatchListPage seriesList={seedSeries} episodeList={seedEpisodes}/>
+    <div>
+      <h1 className='bg-background font-bold p-4 text-text text-left'>My Watchlist</h1>
+      <div className="min-h-screen bg-background p-4 text-text">
+        <WatchListPage seriesList={seedSeries} episodeList={seedEpisodes}/>
+      </div>
     </div>
   );
 }

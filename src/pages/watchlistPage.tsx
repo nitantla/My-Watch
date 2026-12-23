@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { ShowCard } from "../components/ShowCard";
 import type {Series, Episode} from "../types/watchlist";
+import { SearchBar } from "../components/SearchBar";
 
 type WatchListPageProps = {
     seriesList: Series[];
@@ -7,9 +9,16 @@ type WatchListPageProps = {
 };
 
 export function WatchListPage({ seriesList, episodeList }: WatchListPageProps) {
+    const [search, setSearch] = useState("");
+
+    const filteredSeries = seriesList.filter((series) =>
+        series.title.toLowerCase().includes(search.toLowerCase())
+    );
+
     return (
         <div className="flex flex-col gap-3">
-            {seriesList.map((series) => (
+            <SearchBar value={search} onChange={setSearch}/>
+            {filteredSeries.map((series) => (
                 <ShowCard 
                 key={series.id} 
                 series={series} 
