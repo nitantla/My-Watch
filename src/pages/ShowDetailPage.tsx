@@ -5,9 +5,10 @@ type ShowDetailPageProps = {
     series: Series;
     episodes: Episode[];
     onBack: () => void;
+    onToggleWatched: (episodeId: string) => void;
 }
 
-export function ShowDetailPage({ series, episodes, onBack }: ShowDetailPageProps) {
+export function ShowDetailPage({ series, episodes, onToggleWatched, onBack }: ShowDetailPageProps) {
     return (
         <div className="flex flex-col items-start gap-3">
             <Button onClick={onBack}>← Back</Button>
@@ -33,9 +34,13 @@ export function ShowDetailPage({ series, episodes, onBack }: ShowDetailPageProps
                                 <span className="w-6 text-muted">{ep.episodeNumber}</span>
                                 <span className="flex-1">{ep.title}</span>
                                 {ep.platform && <span className="text-sm text-muted">{ep.platform}</span>}
-                                <span className={`text-sm ${ep.watched ? "text-green-400" : "text-muted" }`}>
+                                <button
+                                    type="button"
+                                    onClick={() => onToggleWatched(ep.id)}
+                                    className={`text-sm ${ep.watched ? "text-green-400" : "text-muted"}`}
+                                >
                                     {ep.watched ? "✓ Watched" : "○ Not Watched"}
-                                </span>
+                                </button>
                             </li>
                         ))}
                     </ul>

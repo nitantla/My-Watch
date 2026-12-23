@@ -6,8 +6,16 @@ import { ShowDetailPage } from './pages/ShowDetailPage';
 
 function App() {
   const [selectedSeriesId, setSelectedSeriesId] = useState<string | null>(null);
-
-  const selectedSeries = seedSeries.find((series) => series.id === selectedSeriesId);
+  const [seriesList, setSeriesList] = useState(seedSeries);
+  const [episodeList, setEpisodeList] = useState(seedEpisodes);
+  const toggleWatched = (episodeId: string) => {
+    setEpisodeList((prev) =>
+      prev.map((ep) =>
+        ep.id === episodeId ? { ...ep, watched: !ep.watched } : ep
+      )
+    );
+  };
+  const selectedSeries = seriesList.find((series) => series.id === selectedSeriesId);
   return (
     <div>
       <h1 className='bg-background font-bold p-4 text-text text-left'>My Watchlist</h1>
@@ -15,12 +23,14 @@ function App() {
         {selectedSeries ? (
           <ShowDetailPage 
             series={selectedSeries} 
-            episodes={seedEpisodes.filter((ep) => ep.seriesId === selectedSeries.id)}
-            onBack={() => setSelectedSeriesId(null)} />
+            episodes={episodeList.filter((ep) => ep.seriesId === selectedSeries.id)}
+            onBack={() => setSelectedSeriesId(null)} 
+            onToggleWatched = {toggleWatched}
+          />
         ) : (
           <WatchListPage 
-            seriesList={seedSeries} 
-            episodeList={seedEpisodes} 
+            seriesList={seriesList} 
+            episodeList={episodeList} 
             onSelectSeries={setSelectedSeriesId}
             />
         )}
