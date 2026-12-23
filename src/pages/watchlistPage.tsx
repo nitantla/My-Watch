@@ -18,6 +18,7 @@ export function WatchListPage({ seriesList, episodeList }: WatchListPageProps) {
     return (
         <div className="flex flex-col gap-3">
             <SearchBar value={search} onChange={setSearch}/>
+            {filteredSeries.length === 0 && <p className="text-muted">No shows found.</p>}
             {filteredSeries.map((series) => (
                 <ShowCard 
                 key={series.id} 
