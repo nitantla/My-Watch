@@ -9,14 +9,14 @@ import seporsimie from "../assets/seporsimieayamsebelummati.png";
 import enolaholmes from "../assets/enolaholmes.png";
 
 export const seedSeries: Series[] = [
-    {id: "s1", title: "Breaking Bad", type: "TV Series", year: 2008, status: "Watching", genre: "Crime, Drama", poster: breakingbadPoster},
-    {id: "s2", title: "Stranger Things", type: "TV Series", year: 2016, status: "Completed", genre: "Science, Fiction, Horor", poster: strangerthingsPoster},
-    {id: "s3", title: "The Umbrella Academy", type: "TV Series", year: 2019, status: "Plan to Watch", genre: "Superhero, Science, Fantasy, Comedy-Drama", poster: theumbrellaacademyPoster},
-    {id: "s4", title: "Wednesday", type: "TV Series", year: 2022, status: "Completed", genre: "Supranatural, Mystery, Comedi, Drama", poster: wednesdayPoster},
-    {id: "m1", title: "Seperti Dendam, Rindu Harus Dibayar Tuntas", type: "Movie", year: 2021, status: "Completed", genre: "Laga, Komedi", poster: sepertidendam},
-    {id: "m2", title: "Laut Bercerita", type: "Movie", year: 2026, status: "Plan to Watch", genre: "drama, Politic", poster: lautbercerita},
-    {id: "m3", title: "Seporsi Mie Ayam Sebelum Mati", type: "Movie", year: 2026, status: "Watching", genre: "Drama, Slice of life, Filosofis", poster: seporsimie},
-    {id: "m4", title: "Enola Holmes", type: "Movie", year: 2020, status: "Completed", genre: "Mystery, Adventure", poster: enolaholmes}
+    {id: "s1", title: "Breaking Bad", type: "TV Series", year: 2008, status: "Watching", genre: "Crime, Drama", poster: breakingbadPoster, description: "Squeezed by medical expenses and economic conditions and working part-time at a car wash. Walter teams up with his former student, Jesse Pinkman ( Aaron Paul ), to concoct high-purity blue crystal methamphetamine in a mobile laboratory."},
+    {id: "s2", title: "Stranger Things", type: "TV Series", year: 2016, status: "Completed", genre: "Science, Fiction, Horor", poster: strangerthingsPoster, description:"The disappearance of Will Byers sparks a search by his mother (Joyce), police chief Jim Hopper, and his friend, amidst the emergence of a telekinetic girl named Eleven who escapes from a laboratory."},
+    {id: "s3", title: "The Umbrella Academy", type: "TV Series", year: 2019, status: "Plan to Watch", genre: "Superhero, Science, Fantasy, Comedy-Drama", poster: theumbrellaacademyPoster, description: "The story focuses ona dysfunctional superpowered foster family that must reunite to prevent the apocalypse and uncover the mystery behind their foster father."},
+    {id: "s4", title: "Wednesday", type: "TV Series", year: 2022, status: "Completed", genre: "Supranatural, Mystery, Comedi, Drama", poster: wednesdayPoster, description: "After being expelled from regular school for retaliating against her younger brother, Pugsley, Wednesday enters Nevermore Academy—a place for students with unique abilities, spirits, and supernatural creatures."},
+    {id: "m1", title: "Seperti Dendam, Rindu Harus Dibayar Tuntas", type: "Movie", year: 2021, status: "Completed", genre: "Laga, Komedi", poster: sepertidendam, description: "Ajo Kawir (played by Marthino Lio in the film) endures past trauma that keeps his 'bird' from ever waking up. He vents his frustration and hides his shame through fighting."},
+    {id: "m2", title: "Laut Bercerita", type: "Movie", year: 2026, status: "Plan to Watch", genre: "drama, Politic", poster: lautbercerita, description: " Centered on Biru Laut Wibisono , a student who was active in Yogyakarta with discussion groups like Winatra, reading books restricted by the regime and defending farmers in agrarian conflicts (such as the case in Blangguan)."},
+    {id: "m3", title: "Seporsi Mie Ayam Sebelum Mati", type: "Movie", year: 2026, status: "Watching", genre: "Drama, Slice of life, Filosofis", poster: seporsimie, description: "By Brian Khrisna (published by Gramedia Widiasarana Indonesia), highlights Ale's inner journey after his suicide attempt is thwarted and he is involved in various events, including funeral affairs, detention, and mingling with figures such as Murad, Mami Louisse, Juleha, and local residents."},
+    {id: "m4", title: "Enola Holmes", type: "Movie", year: 2020, status: "Completed", genre: "Mystery, Adventure", poster: enolaholmes, description: "Set in Victorian England (1884), on her 16th birthday, Enola Holmes finds her mother, Eudoria Holmes , has vanished without a trace other than some strange gifts."}
 ];
 
 export const seedEpisodes: Episode[] = [
