@@ -8,9 +8,11 @@ type WatchlistPageProps = {
   episodeList: Episode[];
   search: string;
   onSelectSeries: (id: string) => void;
+  onEditSeries: (id: string) => void;
+  onDeleteSeries: (series: Series) => void;
 };
 
-export function WatchlistPage({ seriesList, episodeList, search, onSelectSeries }: WatchlistPageProps) {
+export function WatchlistPage({ seriesList, episodeList, search, onSelectSeries, onEditSeries, onDeleteSeries }: WatchlistPageProps) {
   const [typeFilter, setTypeFilter] = useState<MediaType | "All">("All");
   const [statusFilter, setStatusFilter] = useState<WatchStatus | "All">("All");
 
@@ -57,6 +59,8 @@ export function WatchlistPage({ seriesList, episodeList, search, onSelectSeries 
           series={series}
           episodes={episodesOf(series.id)}
           onClick={() => onSelectSeries(series.id)}
+          onEdit={() => onEditSeries(series.id)}
+          onDelete={() => onDeleteSeries(series)}
         />
       ))}
     </div>

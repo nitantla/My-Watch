@@ -11,7 +11,7 @@ export function Navbar({ search, onSearch, onAddNew }: NavbarProps) {
     return (
         <header className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
-                <img src="/tv-icon.png" alt="" className="h-10 w-10"/>
+                <img src="../public/tv-icon.png " alt="" className="h-20 w-20"/>
                 <h1 className="text-xl font-bold">MyWatchList</h1>
             </div>
             <div className="flex flex-1 justify-end">

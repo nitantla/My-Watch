@@ -18,3 +18,11 @@ export function loadSeries(): Series[] {
         return seedSeries;
     }
 }
+
+export function saveData(key: string, data: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch {
+    alert("Storage is full. Please use fewer or smaller images.");
+  }
+}

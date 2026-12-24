@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Button } from "../components/Button";
 import { EpisodeList } from "../components/EpisodeList";
 import { ProgressBar } from "../components/ProgressBar";
@@ -13,10 +12,15 @@ type ShowDetailPageProps = {
   onToggleWatched: (id: string) => void;
   onDeleteEpisode: (id: string) => void;
   onUpdateSeries: (id: string, changes: Partial<Series>) => void;
+  selectedSeason: number | null;
+  onSelectSeason: (season: number) => void;
+  onEdit: () => void;
+  onDelete: () => void;
+  onAddEpisode: () => void;
+  onEditEpisode: (id: string) => void;
 };
 
-export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDeleteEpisode, onUpdateSeries }: ShowDetailPageProps) {
-  const [selectedSeason, setSelectedSeason] = useState<number | null>(null);
+export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDeleteEpisode, onUpdateSeries, selectedSeason, onSelectSeason, onEdit, onDelete, onAddEpisode, onEditEpisode }: ShowDetailPageProps) {
 
   const seasons = [...new Set(episodes.map((ep) => ep.season))].sort((a, b) => a - b);
   const activeSeason = selectedSeason !== null && seasons.includes(selectedSeason) ? selectedSeason : seasons[0];
@@ -33,9 +37,12 @@ export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDe
       <div className="flex items-center gap-3">
         <Button onClick={onBack}>← Back</Button>
         <h1 className="text-xl font-bold">{series.title}</h1>
+        <div className="ml-auto flex gap-2">
+          <Button onClick={onEdit}>Edit</Button>
+          <Button tone="danger" onClick={onDelete}>Delete</Button>
+        </div>
       </div>
 
-            {/* Kotak 1: poster dan detail */}
       <section className="grid gap-4 rounded-xl bg-surface p-4 md:grid-cols-[12rem_1fr] md:gap-x-6">
         {/* baris 1, kolom kiri */}
         {series.poster ? (
@@ -46,7 +53,6 @@ export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDe
           </div>
         )}
 
-        {/* baris 1, kolom kanan */}
         <div className="flex flex-col items-start gap-3">
           <h2 className="text-2xl font-bold">{series.title}</h2>
           <span className="rounded-full bg-violet-950 px-2 py-0.5 text-xs">{series.type}</span>
@@ -58,12 +64,11 @@ export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDe
           {series.description && <p>{series.description}</p>}
         </div>
 
-        {/* baris 2, kolom kiri */}
         <div className="self-center">
           {series.type === "TV Series" && seasons.length > 0 && (
             <select
               value={activeSeason}
-              onChange={(e) => setSelectedSeason(Number(e.target.value))}
+              onChange={(e) => onSelectSeason(Number(e.target.value))}
               className="w-48 rounded-lg bg-background px-3 py-2"
             >
               {seasons.map((season) => (
@@ -73,7 +78,6 @@ export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDe
           )}
         </div>
 
-        {/* baris 2, kolom kanan */}
         <div className="self-center">
           {series.type === "TV Series" ? (
             <>
@@ -86,15 +90,18 @@ export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDe
         </div>
       </section>
 
-      {/* Kotak 2: episode */}
       {series.type === "TV Series" && (
         <section className="rounded-xl bg-surface p-4">
-          <h3 className="mb-3 font-bold">Episodes</h3>
+          <div className="mb-3 flex items-center justify-between">
+            <h3 className="font-bold">Episodes</h3>
+            <Button tone="primary" onClick={onAddEpisode}>+ Add Episode</Button>
+          </div>
           <EpisodeList
             episodes={seasonEpisodes}
             fallbackPoster={series.poster}
             onToggleWatched={onToggleWatched}
             onDeleteEpisode={onDeleteEpisode}
+            onEditEpisode={onEditEpisode}
           />
         </section>
       )}

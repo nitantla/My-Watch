@@ -6,9 +6,10 @@ type EpisodeListProps = {
   fallbackPoster?: string;
   onToggleWatched: (id: string) => void;
   onDeleteEpisode: (id: string) => void;
+  onEditEpisode: (id: string) => void;
 };
 
-export function EpisodeList({ episodes, fallbackPoster, onToggleWatched, onDeleteEpisode }: EpisodeListProps) {
+export function EpisodeList({ episodes, fallbackPoster, onToggleWatched, onDeleteEpisode, onEditEpisode }: EpisodeListProps) {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
 
   if (episodes.length === 0) return <p className="text-muted">No episodes yet.</p>;
@@ -56,7 +57,7 @@ export function EpisodeList({ episodes, fallbackPoster, onToggleWatched, onDelet
                     className="px-2 py-1 text-left"
                     onClick={() => {
                       setOpenMenuId(null);
-                      alert("Form edit episode kita buat di langkah berikutnya");
+                      onEditEpisode(ep.id);
                     }}
                   >
                     Edit
