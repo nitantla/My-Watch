@@ -4,6 +4,7 @@ import { EpisodeList } from "../components/EpisodeList";
 import { ProgressBar } from "../components/ProgressBar";
 import { getProgress, formatDuration } from "../utils/progress";
 import type { Series, Episode } from "../types/watchlist";
+import { MovieProgress } from "../components/MovieProgress";
 
 type ShowDetailPageProps = {
   series: Series;
@@ -11,10 +12,10 @@ type ShowDetailPageProps = {
   onBack: () => void;
   onToggleWatched: (id: string) => void;
   onDeleteEpisode: (id: string) => void;
-  onUpdateMinutes: (seriesId: string, minutes: number) => void;
+  onUpdateSeries: (id: string, changes: Partial<Series>) => void;
 };
 
-export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDeleteEpisode, onUpdateMinutes }: ShowDetailPageProps) {
+export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDeleteEpisode, onUpdateSeries }: ShowDetailPageProps) {
   const [selectedSeason, setSelectedSeason] = useState<number | null>(null);
 
   const seasons = [...new Set(episodes.map((ep) => ep.season))].sort((a, b) => a - b);
@@ -26,7 +27,6 @@ export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDe
   const progress = getProgress(series, episodes);
   const watchedCount = episodes.filter((ep) => ep.watched).length;
   const duration = series.duration;
-  const watchedMinutes = series.watchedMinutes ?? (series.status === "Completed" ? (duration ?? 0) : 0);
 
     return (
     <div className="flex flex-col gap-4">
@@ -75,25 +75,14 @@ export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDe
 
         {/* baris 2, kolom kanan */}
         <div className="self-center">
-          <ProgressBar value={progress} />
           {series.type === "TV Series" ? (
-            <p className="text-sm text-muted">{watchedCount}/{episodes.length} episodes watched</p>
-          ) : duration ? (
-            <label className="flex items-center gap-2 text-sm text-muted">
-              Watched
-              <input
-                type="number"
-                min={0}
-                max={duration}
-                value={watchedMinutes}
-                onChange={(e) =>
-                  onUpdateMinutes(series.id, Math.min(duration, Math.max(0, Number(e.target.value))))
-                }
-                className="w-20 rounded bg-background px-2 py-1 text-text"
-              />
-              of {duration} minutes
-            </label>
-          ) : null}
+            <>
+              <ProgressBar value={progress} />
+              <p className="text-sm text-muted">{watchedCount}/{episodes.length} episodes watched</p>
+            </>
+          ) : (
+            <MovieProgress movie={series} onUpdate={(changes) => onUpdateSeries(series.id, changes)} />
+          )}
         </div>
       </section>
 

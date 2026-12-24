@@ -3,6 +3,7 @@ import { Navbar } from "./components/Navbar";
 import { WatchlistPage } from "./pages/WatchlistPage";
 import { ShowDetailPage } from "./pages/ShowDetailPage";
 import { loadEpisodes, loadSeries } from "./utils/storage";
+import type { Series } from "./types/watchlist";
 
 function App() {
   const [seriesList, setSeriesList] = useState(loadSeries);
@@ -28,8 +29,8 @@ function App() {
     setEpisodeList((prev) => prev.filter((ep) => ep.id !== id));
   };
 
-  const updateMinutes = (seriesId: string, minutes: number) => {
-    setSeriesList((prev) => prev.map((s) => (s.id === seriesId ? { ...s, watchedMinutes: minutes } : s)));
+  const updateSeries = (id: string, changes: Partial<Series>) => {
+  setSeriesList((prev) => prev.map((s) => (s.id === id ? { ...s, ...changes } : s)));
   };
 
   return (
@@ -42,7 +43,7 @@ function App() {
             onBack={() => setSelectedSeriesId(null)}
             onToggleWatched={toggleWatched}
             onDeleteEpisode={deleteEpisode}
-            onUpdateMinutes={updateMinutes}
+            onUpdateSeries={updateSeries}
           />
         ) : (
           <>
