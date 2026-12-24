@@ -25,5 +25,5 @@ export function getStatus(series: Series, episodes:Episode[]): WatchStatus {
 }
 
 export function formatDuration(minutes: number): string {
-    return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+    return `${Math.floor(minutes / 60)}h ${minutes % 60}m`; 
 }

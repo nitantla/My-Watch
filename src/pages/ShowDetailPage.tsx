@@ -28,35 +28,26 @@ export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDe
   const duration = series.duration;
   const watchedMinutes = series.watchedMinutes ?? (series.status === "Completed" ? (duration ?? 0) : 0);
 
-  return (
+    return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
         <Button onClick={onBack}>← Back</Button>
         <h1 className="text-xl font-bold">{series.title}</h1>
       </div>
 
-      <div className="flex flex-col gap-6 md:flex-row">
-        <div className="flex w-48 shrink-0 flex-col gap-3">
-          {series.poster ? (
-            <img src={series.poster} alt={series.title} className="h-72 w-48 rounded-lg object-cover" />
-          ) : (
-            <div className="flex h-72 w-48 items-center justify-center rounded-lg bg-surface text-muted">No Poster</div>
-          )}
+            {/* Kotak 1: poster dan detail */}
+      <section className="grid gap-4 rounded-xl bg-surface p-4 md:grid-cols-[12rem_1fr] md:gap-x-6">
+        {/* baris 1, kolom kiri */}
+        {series.poster ? (
+          <img src={series.poster} alt={series.title} className="h-72 w-48 rounded-lg object-cover" />
+        ) : (
+          <div className="flex h-72 w-48 items-center justify-center rounded-lg bg-background text-muted">
+            No Poster
+          </div>
+        )}
 
-          {series.type === "TV Series" && seasons.length > 0 && (
-            <select
-              value={activeSeason}
-              onChange={(e) => setSelectedSeason(Number(e.target.value))}
-              className="rounded-lg bg-surface px-3 py-2"
-            >
-              {seasons.map((season) => (
-                <option key={season} value={season}>Season {season}</option>
-              ))}
-            </select>
-          )}
-        </div>
-
-        <div className="flex flex-1 flex-col items-start gap-3">
+        {/* baris 1, kolom kanan */}
+        <div className="flex flex-col items-start gap-3">
           <h2 className="text-2xl font-bold">{series.title}</h2>
           <span className="rounded-full bg-violet-950 px-2 py-0.5 text-xs">{series.type}</span>
           <p className="text-muted">
@@ -65,42 +56,59 @@ export function ShowDetailPage({ series, episodes, onBack, onToggleWatched, onDe
             {duration && ` • ${formatDuration(duration)}`}
           </p>
           {series.description && <p>{series.description}</p>}
+        </div>
 
-          <div className="w-full">
-            <ProgressBar value={progress} />
-            {series.type === "TV Series" ? (
-              <p className="text-sm text-muted">{watchedCount}/{episodes.length} episodes watched</p>
-            ) : duration ? (
-              <label className="flex items-center gap-2 text-sm text-muted">
-                Watched
-                <input
-                  type="number"
-                  min={0}
-                  max={duration}
-                  value={watchedMinutes}
-                  onChange={(e) =>
-                    onUpdateMinutes(series.id, Math.min(duration, Math.max(0, Number(e.target.value))))
-                  }
-                  className="w-20 rounded bg-surface px-2 py-1 text-text"
-                />
-                of {duration} minutes
-              </label>
-            ) : null}
-          </div>
-
-          {series.type === "TV Series" && (
-            <div className="w-full">
-              <h3 className="mb-2 font-bold">Episodes</h3>
-              <EpisodeList
-                episodes={seasonEpisodes}
-                fallbackPoster={series.poster}
-                onToggleWatched={onToggleWatched}
-                onDeleteEpisode={onDeleteEpisode}
-              />
-            </div>
+        {/* baris 2, kolom kiri */}
+        <div className="self-center">
+          {series.type === "TV Series" && seasons.length > 0 && (
+            <select
+              value={activeSeason}
+              onChange={(e) => setSelectedSeason(Number(e.target.value))}
+              className="w-48 rounded-lg bg-background px-3 py-2"
+            >
+              {seasons.map((season) => (
+                <option key={season} value={season}>Season {season}</option>
+              ))}
+            </select>
           )}
         </div>
-      </div>
+
+        {/* baris 2, kolom kanan */}
+        <div className="self-center">
+          <ProgressBar value={progress} />
+          {series.type === "TV Series" ? (
+            <p className="text-sm text-muted">{watchedCount}/{episodes.length} episodes watched</p>
+          ) : duration ? (
+            <label className="flex items-center gap-2 text-sm text-muted">
+              Watched
+              <input
+                type="number"
+                min={0}
+                max={duration}
+                value={watchedMinutes}
+                onChange={(e) =>
+                  onUpdateMinutes(series.id, Math.min(duration, Math.max(0, Number(e.target.value))))
+                }
+                className="w-20 rounded bg-background px-2 py-1 text-text"
+              />
+              of {duration} minutes
+            </label>
+          ) : null}
+        </div>
+      </section>
+
+      {/* Kotak 2: episode */}
+      {series.type === "TV Series" && (
+        <section className="rounded-xl bg-surface p-4">
+          <h3 className="mb-3 font-bold">Episodes</h3>
+          <EpisodeList
+            episodes={seasonEpisodes}
+            fallbackPoster={series.poster}
+            onToggleWatched={onToggleWatched}
+            onDeleteEpisode={onDeleteEpisode}
+          />
+        </section>
+      )}
     </div>
   );
 }
